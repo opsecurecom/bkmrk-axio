@@ -1,0 +1,15 @@
+export const triggers = [
+  "KOL post",
+  "KOL token",
+  "Contract",
+  "Consensus",
+  "Keyword",
+  "Acceleration",
+  "Liquidity %",
+  "Volume %",
+  "Price %",
+  "Market cap",
+  "New pair",
+  "Watchlist",
+  "Liquidity",
+] as const;

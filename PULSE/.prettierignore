@@ -1,0 +1,6 @@
+node_modules
+**/.next
+apps/web/public
+**/next-env.d.ts
+pnpm-lock.yaml
+test-results

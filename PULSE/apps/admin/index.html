@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Pulse console</title>
+    <link rel="stylesheet" href="{{ownerBase}}/console.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="brand" viewBox="0 0 32 32">
+        <path
+          d="M12.5 4Q16 -2 19.5 4L23 10L29 11Q35 12 30 17L25 22L26 28Q26 33 21 30L16 27L11 30Q6 33 6 28L7 22L2 17Q-3 12 3 11L9 10Z"
+          fill="currentColor"
+        />
+        <path
+          d="M12 14v4m8-4v4"
+          stroke="#29121e"
+          stroke-width="3.1"
+          stroke-linecap="round"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <div class="brand">
+        <svg><use href="#brand" /></svg> Pulse <span>Owner</span>
+      </div>
+      <nav hidden id="nav" aria-label="Owner navigation">
+        <a href="#invites">Invites</a><a href="#activity">Activity</a
+        ><a href="#stats">Stats</a><a href="#telegram">Telegram</a
+        ><a href="{{ownerBase}}/settings" id="settingsLink">Settings</a>
+      </nav>
+      <div class="tools" id="tools" hidden>
+        <time id="clock"></time><span id="health" class="pill"></span
+        ><button id="lock">Sign out</button>
+      </div>
+    </header>
+    <main>
+      <section id="gate" class="panel">
+        <div class="brand">
+          <svg><use href="#brand" /></svg>
+        </div>
+        <h1>Owner access</h1>
+        <p>Enter your Pulse owner key to manage Premium.</p>
+        <form id="login">
+          <label
+            >Owner key<input
+              type="password"
+              aria-label="Owner key"
+              placeholder="Enter your key"
+              autocomplete="off"
+              required /></label
+          ><button class="primary">Unlock panel <span>→</span></button>
+        </form>
+        <small>Member invitation codes work only in Pulse Premium.</small>
+      </section>
+      <div id="console" hidden>
+        <section id="settings" hidden>
+          <div class="title">
+            <div>
+              <h1>Settings</h1>
+              <p>Personalize your owner console preferences.</p>
+            </div>
+            <button id="resetPrefs">Restore defaults</button>
+          </div>
+          <div class="split">
+            <div>
+              <div class="panel">
+                <h2>Appearance</h2>
+                <fieldset id="swatches">
+                  <legend>Color theme</legend>
+                  <label
+                    ><input
+                      name="theme"
+                      value="rose"
+                      type="radio"
+                      checked
+                    /><span class="sample"
+                      ><svg><use href="#brand" /></svg></span
+                    >Pulse rose</label
+                  >
+                  <label
+                    ><input name="theme" value="midnight" type="radio" /><span
+                      class="sample"
+                      ><svg><use href="#brand" /></svg></span
+                    >Midnight</label
+                  >
+                  <label
+                    ><input name="theme" value="ink" type="radio" /><span
+                      class="sample"
+                      ><svg><use href="#brand" /></svg></span
+                    >Ink</label
+                  >
+                </fieldset>
+                <label class="row rule"
+                  ><span
+                    >Reduce motion<small
+                      >Turn off animations. System preferences always
+                      apply.</small
+                    ></span
+                  ><input type="checkbox" role="switch" id="reduce"
+                /></label>
+              </div>
+              <div class="panel">
+                <h2>Notifications</h2>
+                <label class="row rule">
+                  <span
+                    >Activity notifications<small
+                      >Show new Pulse events while this console is open. Pausing
+                      updates also pauses notifications.</small
+                    ></span
+                  >
+                  <input
+                    id="activityNotices"
+                    type="checkbox"
+                    role="switch"
+                    checked
+                  />
+                </label>
+                <label class="row rule"
+                  ><span
+                    >Show confirmations<small
+                      >Show a brief message after successful actions. Errors
+                      always appear.</small
+                    ></span
+                  ><input
+                    type="checkbox"
+                    role="switch"
+                    id="confirmations"
+                    checked
+                /></label>
+                <div class="row rule">
+                  <span>Telegram<small id="settingsTelegram"></small></span
+                  ><a class="button" href="#telegram">Manage ↗</a>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="panel">
+                <h2>Console maintenance</h2>
+                <label class="row rule"
+                  ><span
+                    >Pause automatic updates<small
+                      >Freeze automatic refreshes in this tab until you resume
+                      or reload. Pulse continues running.</small
+                    ></span
+                  ><input id="paused" type="checkbox" role="switch"
+                /></label>
+                <div class="row rule">
+                  <small id="checkedAt"></small
+                  ><button id="manualRefresh">Refresh now</button>
+                </div>
+              </div>
+              <div class="panel">
+                <h2>Installed build</h2>
+                <div class="row rule">
+                  <span>Pulse bookmarklet</span><code id="buildVersion"></code>
+                </div>
+                <small
+                  >This is the launcher version served by Pulse. Existing
+                  bookmarks keep the version they were saved with.</small
+                >
+              </div>
+            </div>
+          </div>
+          <p class="note" role="status" id="prefMessage">
+            Appearance and notification preferences save automatically.
+          </p>
+        </section>
+        <section id="invites" hidden>
+          <div class="title">
+            <div>
+              <h1>Invitations</h1>
+              <p>Manage Pulse Premium access and follow bookmark activity.</p>
+            </div>
+            <button id="createShow" class="primary">
+              <span>＋</span> New invite
+            </button>
+          </div>
+          <div class="metrics" id="summary"></div>
+          <div class="panel">
+            <div class="row heading">
+              <h2>All invites</h2>
+              <div class="controls">
+                <input
+                  id="search"
+                  type="search"
+                  placeholder="Search label or reference"
+                  aria-label="Search invites"
+                /><select id="state" aria-label="Filter by status">
+                  <option>All statuses</option>
+                  <option>Unclaimed</option>
+                  <option>Claimed</option>
+                  <option>Saved</option>
+                  <option>Launched</option>
+                  <option>Revoked</option>
+                </select>
+              </div>
+            </div>
+            <div id="members"></div>
+          </div>
+        </section>
+        <section id="detail" hidden>
+          <a href="#invites" class="button back">← <span>All invites</span></a>
+          <div class="hero">
+            <div class="avatar">
+              <svg><use href="#brand" /></svg>
+            </div>
+            <div class="identity">
+              <div class="inline">
+                <h1 id="label"></h1>
+                <button
+                  id="rename"
+                  aria-label="Rename invite"
+                  title="Rename invite"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path d="m15 5 4 4M4 20l5-1L21 7a3 3 0 0 0-4-4L5 15z" />
+                  </svg>
+                  Rename
+                </button>
+              </div>
+              <div class="inline">
+                <span id="status"></span><span id="reference"></span
+                ><small id="last"></small>
+              </div>
+            </div>
+            <button class="primary" id="copy">Copy code</button>
+          </div>
+          <div id="created" class="panel" hidden>
+            <div class="row">
+              <h2>New invitation code</h2>
+              <button id="hideCode">Hide code</button>
+            </div>
+            <code id="output"></code
+            ><small
+              >Share this code privately. The shorter reference above is for
+              your records.</small
+            >
+          </div>
+
+          <div class="workspace">
+            <div class="mainstream">
+              <div class="panel signal">
+                <div class="row">
+                  <h2>Activity <span class="sub">Last 24 hours</span></h2>
+                  <strong id="eventCount"></strong>
+                </div>
+                <div id="spark" role="img"></div>
+                <div class="row axis">
+                  <small>24h ago</small><small>12h ago</small><small>Now</small>
+                </div>
+              </div>
+              <div class="panel timeline">
+                <div class="row">
+                  <h2>Event stream</h2>
+                  <small>Newest first</small>
+                </div>
+                <div id="events"></div>
+              </div>
+            </div>
+            <aside>
+              <div class="panel">
+                <div class="row">
+                  <h2>Bookmark</h2>
+                  <span class="sub" id="launchCount"></span>
+                </div>
+                <div id="steps"></div>
+                <small class="note"
+                  >Only the optional Pulse Save helper reports a browser save.
+                  Dragging or copying shows an attempt.</small
+                >
+              </div>
+              <div class="panel">
+                <div class="row">
+                  <h2>Latest sign-in</h2>
+                  <small id="sharedAt"></small>
+                </div>
+                <dl id="facts"></dl>
+                <small id="privacy"></small>
+              </div>
+              <div class="panel">
+                <h2>Saved in Pulse</h2>
+                <div id="saves"></div>
+              </div>
+              <div class="row danger">
+                <small id="accessState"></small
+                ><button id="revoke">Revoke access</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+        <section id="activity" hidden>
+          <div class="title">
+            <div>
+              <h1>Activity</h1>
+              <p>Recent Pulse events and Telegram delivery status.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="heading row">
+              <h2>Event log</h2>
+              <div class="controls">
+                <select id="who" aria-label="Filter by invite"></select
+                ><select id="filter" aria-label="Filter activity">
+                  <option value="">All events</option>
+                  <option value="Bookmark">Bookmarks</option>
+                  <option value="saved">Saves</option>
+                  <option value="Alert">Alerts</option>
+                  <option value="Invite">Invitations</option>
+                  <option value="Failed">Delivery failures</option>
+                </select>
+              </div>
+            </div>
+            <div id="feed"></div>
+          </div>
+          <p class="note">
+            Up to 500 events from the past 30 days. A bookmark drag or copy is
+            an installation attempt. Browsers do not confirm a save.
+          </p>
+        </section>
+        <section id="stats" hidden>
+          <div class="title">
+            <div>
+              <h1>Stats</h1>
+              <p>Invitation usage and recent activity.</p>
+            </div>
+          </div>
+          <div id="totals" class="metrics"></div>
+          <div class="split">
+            <div class="panel">
+              <h2>Activity over the last 7 days</h2>
+              <div id="chart"></div>
+            </div>
+            <div class="panel">
+              <h2>Telegram delivery</h2>
+              <div id="delivery"></div>
+            </div>
+          </div>
+          <p class="note">
+            Activity and delivery totals use the latest 500 events within 30
+            days. Times are local to this browser.
+          </p>
+        </section>
+        <section id="telegram" hidden>
+          <div class="title">
+            <div>
+              <h1>Telegram</h1>
+              <p>Receive Pulse events in a chat you control.</p>
+            </div>
+            <span class="pill" id="connection"></span>
+          </div>
+          <div class="split">
+            <div class="panel">
+              <div class="row">
+                <h2 id="tgTitle">Connect your bot</h2>
+                <span class="plane">➤</span>
+              </div>
+              <div id="current" hidden>
+                <p id="connectedTo"></p>
+                <div class="controls">
+                  <button id="test">Send test message</button
+                  ><button id="disconnect">Disconnect</button>
+                </div>
+              </div>
+              <form autocomplete="off" id="telegramForm">
+                <label
+                  >Bot token<input
+                    type="password"
+                    required
+                    name="token"
+                    autocomplete="off"
+                    placeholder="Paste a fresh BotFather token"
+                /></label>
+                <small
+                  >Use a new token from
+                  <a
+                    href="https://t.me/BotFather"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >BotFather ↗</a
+                  >
+                  if your previous token was shared.</small
+                >
+                <div id="manualFields" hidden>
+                  <label
+                    >Destination chat ID<input
+                      name="chat"
+                      placeholder="Numeric chat ID" /></label
+                  ><small
+                    >Use a person or group chat ID. The number before the colon
+                    in the token identifies the bot itself.</small
+                  >
+                </div>
+                <div class="controls">
+                  <button class="primary" id="connect">
+                    Connect via Telegram</button
+                  ><button type="button" class="text" id="toggle">
+                    Enter chat ID manually
+                  </button>
+                </div>
+              </form>
+              <div id="pairing" hidden>
+                <h3>Finish pairing</h3>
+                <p>
+                  Open your bot, tap <b>Start</b>, then return here. Your
+                  private link expires in five minutes.
+                </p>
+                <a
+                  id="start"
+                  class="button primary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Open Telegram ↗</a
+                >
+                <div class="controls">
+                  <button id="check">Check now</button
+                  ><button id="cancel" class="text">Cancel</button>
+                </div>
+              </div>
+              <p role="status" id="feedback"></p>
+            </div>
+            <div class="panel">
+              <h2>Notification events</h2>
+              <div class="rule">
+                <b>Invitation claimed</b
+                ><small>Someone signs in with an invitation code.</small>
+              </div>
+              <div class="rule">
+                <b>Bookmark activity</b
+                ><small
+                  >Drag attempts, URL copies, Pulse Save confirmations and
+                  signed-in bookmark launches.</small
+                >
+              </div>
+              <div class="rule">
+                <b>Saved items and alerts</b
+                ><small
+                  >Pulse token and post saves, removals, and alert rule
+                  changes.</small
+                >
+              </div>
+              <div class="rule">
+                <b>Sessions</b><small>Premium opens and sign-outs.</small>
+              </div>
+              <p class="note">
+                Notifications include the invite reference, label, event, time
+                and relevant item ID. Use the copy button in Telegram to find an
+                invite by its reference. Invitation codes and device details
+                stay private.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <dialog id="edit">
+      <form id="editForm">
+        <h2>Rename invite</h2>
+        <label
+          >Display name<input
+            name="alias"
+            maxlength="48"
+            autocomplete="off"
+            required
+            autofocus /></label
+        ><small
+          >Updates the owner console and future Telegram alerts. The invite code
+          stays the same.</small
+        >
+        <div class="row">
+          <button id="never" type="button">Cancel</button
+          ><button class="primary">Save name</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="new">
+      <form id="create">
+        <div class="row">
+          <h2>New invitation</h2>
+          <button type="button" class="text" id="dismiss" aria-label="Close">
+            ✕
+          </button>
+        </div>
+        <label
+          >Invite label<input
+            name="label"
+            aria-label="Invite label"
+            placeholder="Member name or alias"
+            maxlength="48"
+            autofocus
+            required /></label
+        ><small
+          >Use one code per person. This label appears in Telegram
+          alerts.</small
+        ><button class="primary">Create code</button>
+      </form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script src="{{ownerBase}}/owner.js"></script>
+  </body>
+</html>

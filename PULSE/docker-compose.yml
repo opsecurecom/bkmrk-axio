@@ -1,0 +1,60 @@
+x-pulse: &pulse
+  build:
+    context: .
+    args:
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      TRACKER_URL: ${TRACKER_URL:-}
+      GITHUB_URL: ${GITHUB_URL:-}
+      ENABLE_BOOKMARKLET: ${ENABLE_BOOKMARKLET:-true}
+  image: pulse-local:1
+  env_file: .env
+  environment: &env
+    DATABASE_URL: postgresql://pulse:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/pulse
+    API_HOST: 0.0.0.0
+    API_URL: http://api:4300
+  restart: unless-stopped
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: pulse
+      POSTGRES_DB: pulse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U pulse"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    restart: unless-stopped
+  migrate:
+    <<: *pulse
+    command: ["pnpm","migrate"]
+    restart: "no"
+    depends_on:
+      postgres: {condition: service_healthy}
+  api:
+    <<: *pulse
+    command: ["pnpm","api"]
+    environment:
+      <<: *env
+      ADMIN_BIND: 0.0.0.0
+      ADMIN_UPSTREAM: http://api:4310
+      ADMIN_PORT: 4310
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+  worker:
+    <<: *pulse
+    command: ["pnpm","worker"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+  web:
+    image: pulse-local:1
+    environment:
+      API_URL: http://api:4300
+    ports: ["127.0.0.1:3000:3000"]
+    restart: unless-stopped
+    depends_on: [api]
+volumes:
+  pg: {}

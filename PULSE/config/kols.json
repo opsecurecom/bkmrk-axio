@@ -1,0 +1,70 @@
+[
+  {
+    "handle": "elonmusk",
+    "category": "Founders"
+  },
+  {
+    "handle": "VitalikButerin",
+    "category": "Founders"
+  },
+  {
+    "handle": "aeyakovenko",
+    "category": "Founders"
+  },
+  {
+    "handle": "solana",
+    "category": "Ecosystem accounts"
+  },
+  {
+    "handle": "cz_binance",
+    "category": "Founders"
+  },
+  {
+    "handle": "binance",
+    "category": "Exchanges"
+  },
+  {
+    "handle": "coinbase",
+    "category": "Exchanges"
+  },
+  {
+    "handle": "phantom",
+    "category": "Ecosystem accounts"
+  },
+  {
+    "handle": "pumpdotfun",
+    "category": "Ecosystem accounts"
+  },
+  {
+    "handle": "JupiterExchange",
+    "category": "Ecosystem accounts"
+  },
+  {
+    "handle": "lookonchain",
+    "category": "Crypto researchers"
+  },
+  {
+    "handle": "whale_alert",
+    "category": "Analysts"
+  },
+  {
+    "handle": "WuBlockchain",
+    "category": "News accounts"
+  },
+  {
+    "handle": "tier10k",
+    "category": "News accounts"
+  },
+  {
+    "handle": "WatcherGuru",
+    "category": "News accounts"
+  },
+  {
+    "handle": "CoinDesk",
+    "category": "News accounts"
+  },
+  {
+    "handle": "Cointelegraph",
+    "category": "News accounts"
+  }
+]

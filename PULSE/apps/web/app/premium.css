@@ -1,0 +1,227 @@
+.install-note {
+  max-width: 530px;
+  margin: 15px 0;
+  line-height: 1.55;
+}
+#install,
+#features,
+#preview {
+  scroll-margin-top: 96px;
+}
+.premium {
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 50% 5%, #461329, transparent 65%), #0f090e;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 24px;
+  color: var(--white);
+}
+.gate {
+  width: min(440px, 100%);
+  border-radius: 26px;
+  padding: 35px;
+  background: #1b1119;
+  border: 1px solid #55313e;
+  box-shadow: 0 18px 100px #0e050c80;
+}
+.gate .logo {
+  margin-bottom: 40px;
+}
+.gate h1 {
+  font-size: clamp(34px, 6vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  margin: 13px 0;
+}
+.gate p {
+  font-size: 15px;
+}
+.gate .badge,
+.member-bar span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--rose);
+  font-size: 13px;
+}
+.gate form {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+}
+.gate .code {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 0 15px;
+  height: 50px;
+  border: 1px solid #553042;
+  border-radius: 13px;
+  background: #100910;
+  color: #bda4b1;
+}
+.code:focus-within {
+  border-color: var(--rose);
+}
+.code input {
+  padding: 0;
+  outline: none;
+  border: none;
+  background: none;
+  flex: 1;
+}
+.gate button.primary {
+  height: 48px;
+  border-radius: 13px;
+  font-size: 15px;
+  background: #e43565;
+  color: white;
+}
+.gate small {
+  font-size: 12px;
+  line-height: 1.65;
+}
+.gate > a:last-child {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 13px;
+}
+.member {
+  position: relative;
+  width: min(520px, 100%);
+  height: min(820px, calc(100dvh - 48px));
+  display: flex;
+  flex-direction: column;
+}
+.member-bar {
+  padding: 0 6px 12px;
+}
+.member-bar button {
+  padding: 6px 12px;
+  border-radius: 20px;
+  border-color: #553344;
+  background: #2b1822;
+}
+.member .tracker {
+  border-radius: 21px;
+  background: #160f15;
+  border-color: #48313e;
+  box-shadow: 0 24px 90px #07020770;
+}
+.member .tracker.mini {
+  flex-shrink: 0;
+}
+.member .tracker .tabs button {
+  font-size: 14px;
+}
+.member .tracker .stream {
+  padding-right: 4px;
+}
+.member .tracker .line {
+  padding: 10px 0;
+}
+.member .markets .identity {
+  flex: 1;
+  overflow: hidden;
+}
+.member .markets .row > span {
+  text-align: right;
+  font-family: var(--mono);
+}
+.member .connections {
+  font-size: 11px;
+}
+@media (max-width: 550px) {
+  .premium {
+    padding: 10px;
+  }
+  .gate {
+    padding: 25px;
+  }
+  .member {
+    height: calc(100dvh - 20px);
+  }
+  .member .tracker {
+    padding: 0 12px;
+  }
+  .member .tracker .tabs button {
+    font-size: 12px;
+  }
+  .member .markets .identity {
+    max-width: 52%;
+  }
+  .member .markets .row > span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 410px) {
+  .site header .navcta {
+    font-size: 12px;
+    padding: 9px 10px;
+  }
+  .site header {
+    padding-left: 12px;
+    gap: 6px;
+  }
+  .site .navcta svg {
+    display: none;
+  }
+}
+
+.install-profile {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 18px 0;
+  max-width: 475px;
+  background: var(--base);
+  text-align: left;
+}
+.install-profile summary,
+.install-profile b {
+  font-weight: 550;
+  color: var(--rose);
+  font-size: 14px;
+}
+.install-profile form {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.install-profile input[type="password"] {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--white);
+  padding: 10px 12px;
+  border-radius: 9px;
+}
+.install-profile small {
+  margin: 5px 0;
+}
+.install-profile #pulse-save button {
+  margin-top: 8px;
+}
+.share-device {
+  font-size: 12px;
+  line-height: 1.55;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--muted);
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+.share-device input[type="checkbox"] {
+  appearance: auto;
+  accent-color: var(--rose);
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+}

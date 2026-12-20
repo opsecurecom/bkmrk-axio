@@ -1,0 +1,3 @@
+# Contributing
+
+Use Node 22.22+ and pnpm 11.25.0. Keep credentials and fixtures separate. Add a fixture test for each provider change, exercise the affected UI at desktop and mobile widths, and run the checks in README.md. Preserve read-only behavior. For schema changes add a forward migration and keep the local adapter consistent. For dependency changes run node scripts/notices.mjs and review the notices.

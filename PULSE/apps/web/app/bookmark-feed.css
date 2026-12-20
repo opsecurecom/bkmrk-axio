@@ -1,0 +1,21 @@
+.bm-feed.tracker {
+  height: 100dvh;
+  max-width: 720px;
+  margin: auto;
+  padding: 18px;
+  border-inline: 1px solid var(--line);
+}
+.bm-feed .chips { overflow-x: auto; flex-shrink: 0; }
+.bm-feed .stream { min-height: 0; }
+.bm-link, .bm-feed.bm-floating {
+  position: fixed;
+  inset: auto 16px 16px auto;
+  z-index: 80;
+  width: min(440px, 100vw - 32px);
+  height: min(720px, 100dvh - 32px);
+  border: 1px solid var(--line);
+  background: var(--base);
+  border-radius: 20px;
+  box-shadow: 0 16px 70px #0009;
+}
+.bm-link { height: auto; display: grid; gap: 18px; padding: 22px; }

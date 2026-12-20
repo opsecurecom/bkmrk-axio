@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+allowBuilds:
+  esbuild: true
+  sharp: true
+  prisma: true
+  '@prisma/engines': true
+minimumReleaseAge: 0
